@@ -1,0 +1,56 @@
+# ROG-Map parameters for terrain_map adapter (replaces terrain_analysis)
+rog_terrain_adapter:
+  ros__parameters:
+    use_sim_time: True
+
+    # --- ROG-Map core configuration ---
+    rog_map:
+      resolution: 0.1                    # Voxel resolution (m)
+      inflation_resolution: 0.1          # Inflation resolution (m)
+      inflation_step: 1                  # Number of cells to inflate
+      map_size: [10.0, 10.0, 2.0]       # Local map size [X, Y, Z] in meters
+      point_filt_num: 1                  # Minimum points per voxel to consider occupied
+      virtual_ground_height: -0.1
+      virtual_ceil_height: -0.1
+      intensity_thresh: -1               # Intensity filter (-1 = disabled)
+
+      map_sliding:
+        enable: true                     # Enable map sliding (odom-centric)
+        threshold: -1.0                  # Sliding threshold (-1 = auto)
+
+      raycasting:
+        enable: true                     # Enable raycasting (free-space update)
+        batch_update_size: 1             # Batch size for raycasting
+        ray_range: [0.3, 10.0]          # [min, max] raycasting range (m)
+        local_update_box: [10.0, 10.0, 2.0]  # Local update bounding box [X, Y, Z]
+        p_hit: 0.70                      # Probability of hit
+        p_miss: 0.70                     # Probability of miss
+        p_min: 0.12                      # Minimum probability
+        p_max: 0.97                      # Maximum probability
+        p_occ: 0.80                      # Occupancy threshold
+        p_free: 0.30                     # Free threshold
+        unk_thresh: 0.70                 # Unknown threshold
+
+      ros_callback:
+        enable: false                    # We handle subscriptions manually
+        cloud_topic: "/cloud_registered"
+        odom_topic: "/lidar_slam/odom"
+        odom_timeout: 0.05
+
+      esdf:
+        enable: false                    # ESDF not needed for terrain_map
+        resolution: 0.2
+        local_update_box: [5.0, 5.0, 2.0]
+
+      visualization:
+        enable: false
+        pub_unknown_map_en: false
+        frame_id: "odom"
+        time_rate: 0.0
+        frame_rate: 0
+        range: [0.0, 0.0, 0.0]
+
+      frontier_extraction_en: false
+      unk_inflation_en: false
+      map_sliding_en: true
+      fix_map_origin: [0.0, 0.0, 0.0]
